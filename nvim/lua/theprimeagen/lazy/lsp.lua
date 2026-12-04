@@ -125,6 +125,26 @@ return {
         })
         vim.lsp.enable('vue_ls')
 
+        vim.lsp.config('rust_analyzer', {
+            capabilities = capabilities,
+            settings = {
+                ["rust-analyzer"] = {
+                    imports = {
+                        -- one `use` per module (use std::fs::File; use std::io;)
+                        -- instead of merging into use std::{fs::File, io};
+                        granularity = { group = "module", enforce = true },
+                        merge = { glob = false },
+                        prefix = "crate",
+                        preferPrelude = true,
+                    },
+                    completion = {
+                        -- set to false to stop completions from ever adding a `use`
+                        autoimport = { enable = true },
+                    },
+                },
+            },
+        })
+
 
         local cmp_select = { behavior = cmp.SelectBehavior.Select }
 
